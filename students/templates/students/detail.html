@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="student-card">
+
+    <h2>{{ student.first_name }} {{ student.last_name }}</h2>
+
+    <p><b>Возраст:</b> {{ student.age }}</p>
+    <p><b>Группа:</b> {{ student.group.name }}</p>
+
+    <div class="btn-row">
+
+        <a href="{% url 'edit_student' student.pk %}" class="btn btn-warning">
+            Редактировать
+        </a>
+
+        <a href="{% url 'delete_student' student.pk %}" class="btn btn-danger">
+            Удалить
+        </a>
+
+        <a href="{% url 'student_list' %}" class="btn btn-secondary">
+            Назад
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+<style>
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.auth-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    width: 350px;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.auth-container button {
+    width: 100%;
+    padding: 10px;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+</style>
+
+<div class="auth-page">
+
+    <div class="auth-container">
+
+        <h2>Регистрация</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <p>
+                <label>Аватар:</label>
+                <input type="file" name="avatar" accept="image/*">
+            </p>
+
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+
+        <a href="{% url 'login' %}">Уже есть аккаунт? Войти</a>
+
+    </div>
+
+</div>

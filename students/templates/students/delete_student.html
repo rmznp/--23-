@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Удаление студента
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-lg border-danger">
+
+    <div class="card-body">
+
+        <h1 class="text-danger mb-4">
+            Удаление студента
+        </h1>
+
+        <p class="fs-5">
+            Вы уверены, что хотите удалить:
+        </p>
+
+        <h3>
+            {{ student.first_name }} {{ student.last_name }}
+        </h3>
+
+        <form method="POST" class="mt-4">
+
+            {% csrf_token %}
+
+            <button type="submit"
+                    class="btn btn-danger">
+                Удалить
+            </button>
+
+            <a href="{% url 'student_list' %}"
+               class="btn btn-secondary">
+               Отмена
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — EduPortal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg:#080c14; --surface:#0f1623; --surface2:#161d2e; --border:#1e2a3d; --accent:#3b82f6; --text:#e2e8f0; --text-muted:#64748b; --text-dim:#94a3b8; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; align-items:center; justify-content:center;
+            background-image: radial-gradient(ellipse 60% 50% at 50% -10%, rgba(59,130,246,0.15) 0%, transparent 70%); }
+        .auth-card { width:100%; max-width:420px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:2.5rem; }
+        .logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.5rem; text-align:center; margin-bottom:0.25rem; }
+        .logo span { color:var(--accent); }
+        .subtitle { text-align:center; color:var(--text-muted); font-size:0.875rem; margin-bottom:2rem; }
+        .form-group { margin-bottom:1.1rem; }
+        .form-group label { display:block; font-size:0.78rem; font-weight:600; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.45rem; }
+        .form-group input { width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:8px; padding:0.75rem 1rem; color:var(--text); font-family:'DM Sans',sans-serif; font-size:0.9rem; outline:none; transition:border-color 0.2s,box-shadow 0.2s; }
+        .form-group input:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(59,130,246,0.12); }
+        .btn { display:block; width:100%; padding:0.8rem; background:var(--accent); color:white; border:none; border-radius:8px; font-size:0.95rem; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; transition:background 0.2s; margin-top:1.5rem; }
+        .btn:hover { background:#2563eb; }
+        .link-row { text-align:center; margin-top:1.25rem; font-size:0.85rem; color:var(--text-muted); }
+        .link-row a { color:var(--accent); text-decoration:none; }
+        .error { background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.25); color:#fca5a5; padding:0.75rem 1rem; border-radius:8px; font-size:0.85rem; margin-bottom:1rem; }
+    </style>
+</head>
+<body>
+<div class="auth-card">
+    <div class="logo">Edu<span>Portal</span></div>
+    <div class="subtitle">Войдите в свой аккаунт</div>
+    {% if form.errors %}
+    <div class="error">Неверное имя пользователя или пароль.</div>
+    {% endif %}
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group"><label>Имя пользователя</label><input type="text" name="username" autofocus></div>
+        <div class="form-group"><label>Пароль</label><input type="password" name="password"></div>
+        <button type="submit" class="btn">Войти →</button>
+    </form>
+    <div class="link-row">Нет аккаунта? <a href="/register/">Зарегистрироваться</a></div>
+</div>
+</body>
+</html>

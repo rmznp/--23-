@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2 class="text-white">Студенты</h2>
+
+    <a href="{% url 'add_student' %}" class="btn btn-success">
+        + Добавить
+    </a>
+</div>
+
+<div class="row">
+
+    {% for student in students %}
+    <div class="col-md-4 mb-3">
+
+        <div class="card p-3">
+
+            <h5>{{ student.first_name }} {{ student.last_name }}</h5>
+
+            <p>Возраст: {{ student.age }}</p>
+            <p>Группа: {{ student.group.name }}</p>
+
+            <a href="{% url 'student_detail' student.pk %}" class="btn btn-primary btn-sm">
+                Открыть
+            </a>
+
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

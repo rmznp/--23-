@@ -1,0 +1,64 @@
+{% extends "students/base.html" %}
+{% block title %}{{ student.first_name }} {{ student.last_name }}{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">{{ student.first_name }} <span>{{ student.last_name }}</span></h1>
+        <div class="page-subtitle">Профиль студента</div>
+    </div>
+    <div style="display:flex;gap:0.5rem">
+        <a href="/students/{{ student.id }}/edit/" class="btn btn-secondary">✏️ Редактировать</a>
+        <a href="/students/{{ student.id }}/delete/" class="btn btn-danger">🗑 Удалить</a>
+    </div>
+</div>
+
+<div class="form-card" style="max-width:700px">
+    <div class="card" style="padding:2rem;margin-bottom:1rem">
+        <div style="display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem">
+            <div style="width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;color:white">
+                {{ student.first_name.0 }}{{ student.last_name.0 }}
+            </div>
+            <div>
+                <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800">{{ student.first_name }} {{ student.last_name }}</div>
+                {% if student.group %}
+                <span class="badge badge-blue" style="margin-top:0.25rem">{{ student.group.name }}</span>
+                {% endif %}
+            </div>
+        </div>
+        <div class="detail-grid">
+            <div class="detail-item">
+                <div class="detail-label">Имя</div>
+                <div class="detail-value">{{ student.first_name }}</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Фамилия</div>
+                <div class="detail-value">{{ student.last_name }}</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Возраст</div>
+                <div class="detail-value">{{ student.age }} лет</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Группа</div>
+                <div class="detail-value">
+                    {% if student.group %}{{ student.group.name }} (куратор: {{ student.group.curator }}){% else %}Не назначена{% endif %}
+                </div>
+            </div>
+        </div>
+
+        {% if student.clubs.all %}
+        <div style="margin-top:1.5rem">
+            <div class="detail-label" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:0.75rem">Кружки и секции</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+                {% for club in student.clubs.all %}
+                    <span class="badge badge-cyan">{{ club.name }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <a href="/students/" class="btn btn-secondary">← Назад к списку</a>
+</div>
+{% endblock %}
